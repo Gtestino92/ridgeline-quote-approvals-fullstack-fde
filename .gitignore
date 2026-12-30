@@ -31,3 +31,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+/data/
+*.mv.db
+*.trace.db
+.env
+.env.*
+!.env.example
+__MACOSX/
+__pycache__/
+*.pyc
+.DS_Store
