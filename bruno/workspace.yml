@@ -1,0 +1,12 @@
+opencollection: 1.0.0
+info:
+  name: "bruno"
+  type: workspace
+
+collections:
+  - name: "Ridgeline API"
+    path: "collections/Ridgeline API"
+
+specs:
+
+docs: ''
