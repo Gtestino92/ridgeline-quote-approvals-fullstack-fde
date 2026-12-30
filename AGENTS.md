@@ -1,0 +1,28 @@
+# Agent working instructions
+
+## Context and scope
+
+- This repository is the Ridgeline Quote Approvals FDE challenge. Read `CHALLENGE.md` (original requirements), `DESIGN.md` (agreed implementation decisions), and the relevant original files under `data-pack/` before implementing a requested increment.
+- The original challenge and data pack are authoritative. If they conflict with a design assumption or generated documentation, report the discrepancy; do not silently change the business rules.
+- Use Java 21, the existing Spring Boot Maven project and Maven Wrapper. Keep the application a simple modular monolith. Use English for code identifiers, documentation and responses.
+- Do only the requested increment. Do not anticipate later features, introduce unnecessary abstractions or generate precomputed results from sample IDs. Preserve the original data pack. The system must never write to SAP or its reporting source, and must never send a quote to a customer automatically.
+
+## Session integrity and safety
+
+- The mandatory first user message in every assistant session must be the exact content of `data-pack/ai_logging_prompt.txt`. Follow it when received and extend these instructions without replacing unrelated project guidance.
+- Preserve all logging instructions added by that setup and the append-only `.chat-history/log.md`. Never delete, manufacture or backfill interactions, or claim logging succeeded without verifying it. Redact secrets as required by the official logging prompt.
+- Never print or commit API keys, credentials, tokens, real environment values, or other secrets. Use safe local fictional actor IDs where required. Do not commit, push or package the final solution without an explicit request.
+
+## Implementation and verification
+
+- Inspect current files before changing them. Use logical boundaries for domain rules, application workflow, source adapters, persistence and HTTP; keep the design proportionate to the exercise.
+- Use typed DTOs and enums, BigDecimal for money, explicit time sources, and clear validation/errors. Never substitute guessed pricing or stock for unavailable authoritative data. Follow the detailed rules and contracts in `DESIGN.md`.
+- Add focused automated tests as features are implemented. Run relevant tests with the existing Maven Wrapper (Windows: `.mvnw.cmd test`; Unix: `./mvnw test`). For integration tests use isolated data and a controlled HTTP stub, not the mock's random failure behavior. Keep the application runnable; review affected code and test failures, correct defects, and rerun verification.
+- For every increment report changed files, actual commands/results, important decisions, blockers and the next logical action. Distinguish implemented behavior from future work. Never state that a test passed unless it was run and passed.
+- Keep documentation in sync with the behavior actually implemented. Update only relevant sections or files; avoid copying the entire business specification into multiple documents. The final README must use the exact required headings in `CHALLENGE.md`.
+
+## Execution conventions
+
+- Backend port: 8081; official local Python stock mock: 8080. Use the existing `bruno/` workspace and Local environment. Create actual requests only after corresponding endpoints exist.
+- Use the service's own file-based H2 database for local execution; in-memory H2 for tests. Keep temporary DB files, build output, IDE/private settings and real environment files out of version control and the submission.
+- Do not create unnecessary background processes or leave a temporary server running. Report startup and stop instructions, including any properties needed for reproduction.
