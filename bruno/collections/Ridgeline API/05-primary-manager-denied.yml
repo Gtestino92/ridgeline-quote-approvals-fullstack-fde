@@ -1,0 +1,20 @@
+info:
+  name: Show that the absent manager cannot approve
+  type: http
+  seq: 5
+  tags:
+    - demo-write
+http:
+  method: POST
+  url: "{{baseUrl}}/quotes/DQ-24106/approve"
+  headers:
+    - name: X-User-Id
+      value: U02
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "403"
+settings:
+  timeout: 3000
+docs: After specialist sign-off, confirm the primary manager cannot approve this backup assignment.

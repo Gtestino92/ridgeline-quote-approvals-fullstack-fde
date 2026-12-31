@@ -1,3 +1,27 @@
+server:
+  port: 8081
+
 spring:
   application:
     name: ridgeline-quote-approvals-fullstack-fde
+  datasource:
+    url: jdbc:h2:file:./data/ridgeline
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+ridgeline:
+  drafts-path: ./data-pack/draft_quotes.json
+  reporting-path: ./data-pack/reporting_db
+  policy-path: ./config/approval-policy.yaml
+  output-path: ./outputs/routing_results.json
+  reference-time: "2026-10-12T09:30:00-05:00"
+  import-enabled: true
+  stock:
+    base-url: http://localhost:8080
+    connect-timeout: 1s
+    request-timeout: 2s
+    attempts: 3
+    initial-backoff: 250ms
+    max-retry-hint: 2s

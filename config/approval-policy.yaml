@@ -1,0 +1,7 @@
+lowConfidenceThreshold: 0.85
+specialistMaxDiscountPct: 15
+managerMaxDiscountPct: 25
+managerMinNetTotal: 25000
+stockMaxAge: PT24H
+reportingMaxAge: PT36H
+duplicateWindow: PT24H

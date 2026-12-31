@@ -1,0 +1,20 @@
+info:
+  name: Review a flagged quote
+  type: http
+  seq: 2
+  tags:
+    - read-only
+http:
+  method: GET
+  url: "{{baseUrl}}/quotes/DQ-24109"
+  headers:
+    - name: X-User-Id
+      value: S01
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+settings:
+  timeout: 3000
+docs: Inspect the low-confidence and stale-stock flags on an elevated quote.

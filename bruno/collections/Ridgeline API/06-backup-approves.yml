@@ -1,0 +1,23 @@
+info:
+  name: Approve as the assigned backup
+  type: http
+  seq: 6
+  tags:
+    - demo-write
+http:
+  method: POST
+  url: "{{baseUrl}}/quotes/DQ-24106/approve"
+  headers:
+    - name: X-User-Id
+      value: U04
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.status
+      operator: eq
+      value: APPROVED
+settings:
+  timeout: 3000
+docs: Complete the elevated quote after specialist sign-off.

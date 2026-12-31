@@ -1,5 +1,5 @@
 name: local
 variables:
   - name: baseUrl
-    value: http://localhost:8081
+    value: http://127.0.0.1:8081
     description: ""

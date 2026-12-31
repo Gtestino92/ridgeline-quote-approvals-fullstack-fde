@@ -1,0 +1,23 @@
+info:
+  name: Approve a specialist-only quote
+  type: http
+  seq: 3
+  tags:
+    - demo-write
+http:
+  method: POST
+  url: "{{baseUrl}}/quotes/DQ-24101/approve"
+  headers:
+    - name: X-User-Id
+      value: S01
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.status
+      operator: eq
+      value: APPROVED
+settings:
+  timeout: 3000
+docs: Complete a specialist-only quote during the demo.

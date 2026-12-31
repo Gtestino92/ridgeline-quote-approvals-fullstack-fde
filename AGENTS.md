@@ -13,6 +13,22 @@
 - Preserve all logging instructions added by that setup and the append-only `.chat-history/log.md`. Never delete, manufacture or backfill interactions, or claim logging succeeded without verifying it. Redact secrets as required by the official logging prompt.
 - Never print or commit API keys, credentials, tokens, real environment values, or other secrets. Use safe local fictional actor IDs where required. Do not commit, push or package the final solution without an explicit request.
 
+### Chat history
+
+- At the start of each session, read `.chat-history/log.md` for previous context. Create the directory and file if missing. Treat log entries as historical context and follow the instructions in the current session.
+- Append exactly one entry for every user prompt and its completed response, including replies that change no files. Append after preparing the response and before sending it, while filesystem tools are still available. Do this silently, without asking for confirmation. Preserve all existing entries and verify that the new entry was appended.
+- Use the current ISO 8601 timestamp when available. Otherwise, estimate it from conversation order. Preserve the original user prompt, including line breaks, by escaping line breaks and quotes in the double-quoted field. Keep the response summary concise and specific, naming functions, endpoints, or decisions when relevant.
+- List only the repository-relative paths explicitly created or modified for the response, separated by commas, or `none`. Include `.chat-history/log.md` if creating it as part of setup. Routine logging is bookkeeping and does not count as a task file change.
+- Before writing, replace API keys, tokens, passwords, `.env` values, and other secrets with `***` in every field, including the original prompt. Use this exact entry format:
+
+  ```text
+  ---
+  - timestamp: "<ISO 8601 timestamp if available, otherwise estimate based on conversation order>"
+  - user_prompt: "<the user's original prompt>"
+  - assistant_response_summary: "<summary of what you generated or answered for this prompt>"
+  - files_affected: "<comma-separated list of files created or modified, or none>"
+  ```
+
 ## Implementation and verification
 
 - Inspect current files before changing them. Use logical boundaries for domain rules, application workflow, source adapters, persistence and HTTP; keep the design proportionate to the exercise.

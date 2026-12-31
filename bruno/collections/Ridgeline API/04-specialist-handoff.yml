@@ -1,0 +1,23 @@
+info:
+  name: Send an elevated quote to its approver
+  type: http
+  seq: 4
+  tags:
+    - demo-write
+http:
+  method: POST
+  url: "{{baseUrl}}/quotes/DQ-24106/approve"
+  headers:
+    - name: X-User-Id
+      value: S01
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.status
+      operator: eq
+      value: PENDING_APPROVER
+settings:
+  timeout: 3000
+docs: Record specialist sign-off and advance the quote to the assigned backup.

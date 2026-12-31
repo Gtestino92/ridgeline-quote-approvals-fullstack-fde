@@ -1,0 +1,20 @@
+info:
+  name: Read the elevated quote audit
+  type: http
+  seq: 7
+  tags:
+    - read-only
+http:
+  method: GET
+  url: "{{baseUrl}}/quotes/DQ-24106/audit"
+  headers:
+    - name: X-User-Id
+      value: S01
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+settings:
+  timeout: 3000
+docs: Inspect the routing decision and any human decisions recorded for this quote.

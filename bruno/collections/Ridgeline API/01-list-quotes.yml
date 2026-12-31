@@ -1,0 +1,20 @@
+info:
+  name: List quotes as specialist
+  type: http
+  seq: 1
+  tags:
+    - read-only
+http:
+  method: GET
+  url: "{{baseUrl}}/quotes"
+  headers:
+    - name: X-User-Id
+      value: S01
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+settings:
+  timeout: 3000
+docs: Review the queue, initial approval tiers and specialist review flags.
