@@ -2,7 +2,7 @@
 
 ## Context and scope
 
-- This repository is the Ridgeline Quote Approvals FDE challenge. Read `CHALLENGE.md` (original requirements), `DESIGN.md` (agreed implementation decisions), and the relevant original files under `data-pack/` before implementing a requested increment.
+- This repository is the Ridgeline Quote Approvals FDE challenge. Read `CHALLENGE.md` (original requirements), `DESIGN.md` (agreed implementation decisions), `RUNBOOK.md` (execution and verification procedures), and the relevant original files under `data-pack/` before implementing a requested increment.
 - The original challenge and data pack are authoritative. If they conflict with a design assumption or generated documentation, report the discrepancy; do not silently change the business rules.
 - Use Java 21, the existing Spring Boot Maven project and Maven Wrapper. Keep the application a simple modular monolith. Use English for code identifiers, documentation and responses.
 - Do only the requested increment. Do not anticipate later features, introduce unnecessary abstractions or generate precomputed results from sample IDs. Preserve the original data pack. The system must never write to SAP or its reporting source, and must never send a quote to a customer automatically.
@@ -25,4 +25,6 @@
 
 - Backend port: 8081; official local Python stock mock: 8080. Use the existing `bruno/` workspace and Local environment. Create actual requests only after corresponding endpoints exist.
 - Use the service's own file-based H2 database for local execution; in-memory H2 for tests. Keep temporary DB files, build output, IDE/private settings and real environment files out of version control and the submission.
-- Do not create unnecessary background processes or leave a temporary server running. Report startup and stop instructions, including any properties needed for reproduction.
+- Follow RUNBOOK.md for the operational procedures requested by each increment. Execute commands yourself with the available terminal tools; do not merely give the operator commands to copy. Report actual command results, blocked actions and process ownership. Use manual fallback only if execution or process persistence is unavailable.
+- Manage only the processes you started. Stop the backend before rebuilds, preserve the demo database and initial output, and leave services running only when explicitly needed for the next verification or demo. Never mutate the live demo's approval states during routine checks.
+- Keep RUNBOOK.md and relevant documentation in sync with actual behavior. The recording plan, expected sample answers and speaking notes are not repository context.
